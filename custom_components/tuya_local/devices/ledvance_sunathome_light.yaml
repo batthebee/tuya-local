@@ -1,0 +1,96 @@
+name: CCT lightbulb
+products:
+  - id: key8u54q9dtru5jw
+    manufacturer: Ledvance
+    model: SUN@Home Classic A40 E27 TW
+    model_id: AC32829
+entities:
+  - entity: light
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+      - id: 21
+        type: string
+        name: effect
+        mapping:
+          - dps_val: white
+            value: none
+          # colour exists in the Tuya standard, but this bulb is white only
+          - dps_val: colour
+            value: none
+            hidden: true
+          - dps_val: scene
+            value: Scene
+          - dps_val: music
+            value: Music
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2200
+              max: 5000
+  - entity: text
+    translation_key: scene
+    category: config
+    hidden: true
+    dps:
+      - id: 25
+        name: value
+        type: hex
+        optional: true
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        name: second
+        type: integer
+        optional: true
+        range:
+          min: 0
+          max: 86400
+  - entity: switch
+    translation_key: do_not_disturb
+    hidden: unavailable
+    category: config
+    dps:
+      - id: 34
+        type: boolean
+        optional: true
+        name: switch
+        mapping:
+          - dps_val: null
+            value_redirect: remote_sw
+      - id: 34
+        type: boolean
+        optional: true
+        name: available
+        mapping:
+          - dps_val: null
+            value: true
+            constraint: remote_sw
+            conditions:
+              - dps_val: null
+                value: false
+          - value: true
+      # Remote switch has same function but reversed logic
+      - id: 41
+        type: boolean
+        optional: true
+        name: remote_sw
+        mapping:
+          - dps_val: false
+            value: true
+          - dps_val: true
+            value: false
